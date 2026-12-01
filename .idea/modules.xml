@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/XadrezTP.iml" filepath="$PROJECT_DIR$/XadrezTP.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Chess-Strike.iml" filepath="$PROJECT_DIR$/Chess-Strike.iml" />
     </modules>
   </component>
 </project>
