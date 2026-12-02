@@ -1,7 +1,7 @@
 public class Peao extends Peca {
     protected final char tipo = 'P';
     private int posX, posY;
-    private boolean primeiro;
+    private boolean primeiro = true;
     public Peao(int i, int j) {
         setPosX(j);
         setPosY(i);
@@ -28,17 +28,31 @@ public class Peao extends Peca {
     }
 
     public String mover(String destino) {
-        char posiX = (char)(this.posX+65); // o que tá aqui ainda não é o mover implementado.
-        char posiY = (char)(this.posY+65);
-        String posiCompleta = "" + posiX;
-        posiCompleta += posiY;
-        return posiCompleta;
+        // isso é o mover implementado para movimentos que não sejam o primeiro do peão, ou seja 1 unidade.
+        if(!this.primeiro) {
+            char newPosiY = (char) (getPosY() + 50);
+            char newPosiX = (char) (getPosX() + 65);
+            String posiNova = "" + newPosiX + newPosiY;
+            if (posiNova.equals(destino))
+                return destino;
+            return "I0";
+        }
+        char newPosiY = (char) (getPosY() + 50);
+        char newPosiX = (char) (getPosX() + 65);
+        String posiNova = "" + newPosiX + newPosiY;
+        newPosiY += 1;
+        String posiNova2 = "" + newPosiX + newPosiY;
+        if (posiNova.equals(destino))
+            return destino;
+        if (posiNova2.equals(destino))
+            return destino;
+        return "I0";
     }
 
-    public void teste() {
+    public void exibirPos() {
         // teste pra checar se as posições das peças estão sendo guardadas e impressas/retornadas corretamente.
-        char posiY = (char)(this.posY+49);
-        char posiX = (char)(this.posX+65);
+        char posiY = (char)(getPosY()+49);
+        char posiX = (char)(getPosX()+65);
         String posiCompleta = "" + posiX;
         posiCompleta += posiY;
         System.out.println(posiCompleta);

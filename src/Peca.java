@@ -4,7 +4,6 @@ public abstract class Peca {
 
     public abstract String mover(String destino);
     public abstract String moverAtaque(String destino);
-    public abstract void teste();
     public abstract char getTipo();
-
+    public abstract void exibirPos(); // exibe posição da peça
 }
