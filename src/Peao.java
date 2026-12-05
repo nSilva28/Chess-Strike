@@ -28,7 +28,7 @@ public class Peao extends Peca {
     }
 
     public String mover(String destino) {
-        // isso é o mover implementado para movimentos que não sejam o primeiro do peão, ou seja 1 unidade.
+        // mover implementado para movimentos que não sejam o primeiro do peão, ou seja 1 unidade.
         if(!this.primeiro) {
             char newPosiY = (char) (getPosY() + 50);
             char newPosiX = (char) (getPosX() + 65);
@@ -37,6 +37,7 @@ public class Peao extends Peca {
                 return destino;
             return "I0";
         }
+        // mover implementado para o primeiro movimento do peao, permitindo 1 ou 2 unidades.
         char newPosiY = (char) (getPosY() + 50);
         char newPosiX = (char) (getPosX() + 65);
         String posiNova = "" + newPosiX + newPosiY;
@@ -50,7 +51,7 @@ public class Peao extends Peca {
     }
 
     public void exibirPos() {
-        // teste pra checar se as posições das peças estão sendo guardadas e impressas/retornadas corretamente.
+        // método para exibir a posição atual da peça.
         char posiY = (char)(getPosY()+49);
         char posiX = (char)(getPosX()+65);
         String posiCompleta = "" + posiX;
@@ -58,7 +59,7 @@ public class Peao extends Peca {
         System.out.println(posiCompleta);
     }
 
-    public String moverAtaque(String destino) {
+    public String moverAtaque(String alvo) {
         return "";
     }
 }
