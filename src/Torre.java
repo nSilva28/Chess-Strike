@@ -23,23 +23,23 @@ public class Torre extends Peca {
         return posX;
     }
 
-    @Override
     public char getTipo() {
         return tipo;
     }
 
-    @Override
-    public String mover(String destino) { // não está implementado ainda
-        return "";
+    public String mover(String destino) { // mover() da torre sempre altera a posição em um eixo e mantém a do outro
+        if(destino.charAt(0) == this.getPosX()+65 && (destino.charAt(1) <= '8' && destino.charAt(1) >= '1'))
+            return destino;
+        if(destino.charAt(1) == this.getPosY()+49 && (destino.charAt(0) <= 'H' && destino.charAt(1) >= 'A'))
+            return destino;
+        return "IO";
     }
 
-    @Override
-    public String moverAtaque(String destino) { // a torre come peça com seu movimento padrão
-        return mover(destino);
+    public String moverAtaque(String alvo) { // a torre come peça com seu movimento padrão
+        return mover(alvo);
     }
 
     public void exibirPos() {
-        // teste pra checar se as posições das peças estão sendo guardadas e impressas/retornadas corretamente.
         char posiY = (char)(getPosY()+49);
         char posiX = (char)(getPosX()+65);
         String posiCompleta = "" + posiX;

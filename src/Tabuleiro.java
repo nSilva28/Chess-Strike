@@ -6,11 +6,17 @@ public class Tabuleiro {
     }
 
     public void setJogo(String modo) {
-        if("normal".equalsIgnoreCase(modo)) {
-            for (int i = 0; i < 8; i++) {
+        if("normal".equalsIgnoreCase(modo)) { // set das peças atualmente implementadas
+            for (int i = 0; i < 8; i++) { // set dos peoes
                 jogo[1][i] = new Peao(1, i);
                 jogo[6][i] = new Peao(6, i);
             }
+            // set das torres
+            jogo[0][0] = new Torre(0, 0);
+            jogo[0][7] = new Torre(0, 7);
+            jogo[7][0] = new Torre(7, 0);
+            jogo[7][7] = new Torre(0, 0);
+
         }
     }
 
