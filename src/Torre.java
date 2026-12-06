@@ -32,7 +32,7 @@ public class Torre extends Peca {
             return destino;
         if(destino.charAt(1) == this.getPosY()+49 && (destino.charAt(0) <= 'H' && destino.charAt(1) >= 'A'))
             return destino;
-        return "IO";
+        return "I0";
     }
 
     public String moverAtaque(String alvo) { // a torre come peça com seu movimento padrão
