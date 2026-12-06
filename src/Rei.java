@@ -1,6 +1,7 @@
 public class Rei extends Peca{
     protected final char tipo = 'R';
     private int posX, posY;
+    private boolean primeiro = true;
 
 
     public Rei(int i, int j) {
@@ -43,6 +44,19 @@ public class Rei extends Peca{
     }
 
     public String mover(String destino) {
+        if(destino.charAt(0) == this.getPosX()+66 || destino.charAt(0) == this.getPosX()+64) {
+            if(destino.charAt(1) == this.getPosY()+49)
+                return destino;
+            if(destino.charAt(1) == this.getPosY()+50 || destino.charAt(1) == this.getPosY()+48)
+                return destino;
+        }
+        if(destino.charAt(1) == this.getPosY()+50 || destino.charAt(1) == this.getPosY()+48) {
+            if(destino.charAt(0) == this.getPosX()+65)
+                return destino;
+            if(destino.charAt(0) == this.getPosX()+66 || destino.charAt(0) == this.getPosX()+64)
+                return destino;
+        }
+
         return "";
     }
 

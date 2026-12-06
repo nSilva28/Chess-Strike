@@ -1,6 +1,8 @@
 public class Torre extends Peca {
     protected final char tipo = 'T';
     private int posX, posY;
+    private boolean primeiro = true;
+    private boolean promote = false;
 
     public Torre(int i, int j) {
         setPosX(j);

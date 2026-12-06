@@ -1,4 +1,4 @@
-public abstract class Jogador {
+public abstract class Jogador implements Jogo{
     protected int id;
 
     public void setId(int id) {

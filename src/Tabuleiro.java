@@ -26,7 +26,12 @@ public class Tabuleiro {
             jogo[0][6] = new Cavalo(0, 6);
             jogo[7][1] = new Cavalo(7, 1);
             jogo[7][6] = new Cavalo(7, 6);
-
+            // set das damas
+            jogo[0][3] = new Dama(0, 3);
+            jogo[7][3] = new Dama(7, 3);
+            // set dos reis
+            jogo[0][4] = new Rei(0, 4);
+            jogo[7][4] = new Rei(7, 4);
         }
     }
 
