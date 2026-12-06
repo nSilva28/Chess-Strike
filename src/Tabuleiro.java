@@ -1,5 +1,11 @@
 public class Tabuleiro {
     private Peca[][] jogo = new Peca[9][9];
+    public static final String RESET = "\u001B[0m";
+    public static final String VERMELHO = "\u001B[31m";
+    public static final String VERDE = "\u001B[32m";
+    public static final String AMARELO = "\u001B[33m";
+    public static final String AZUL = "\u001B[34m";
+    public static final String FUNDO_BRANCO = "\u001B[47m";
 
     public Tabuleiro(String modo) {
         setJogo(modo);
@@ -41,31 +47,65 @@ public class Tabuleiro {
 
     public static void mostrarTab(Tabuleiro tab) {
         char coluna = 'A';
+        char vazio = ' ';
         for(int i = 0; i < 9; i++) {
+            System.out.println("---------------------------------");
             for(int j = 0; j < 9; j++) {
                 if(tab.getJogo()[i][j] == null){
 
                     if(i == 8 && j == 8){
-                        System.out.print("|");
+                        System.out.print(" ");
                     }
                     else if(j == 8){
-                        System.out.printf("| \u001B[32m%d\u001B[0m |", i + 1);
+                        System.out.printf("| %s%d%s ", VERDE, i + 1, RESET);
                     }
                     else if(i == 8){
-                        System.out.printf("| \u001B[32m%c\u001B[0m ", coluna + j);
+                        System.out.printf("  %s%c%s ", VERDE, coluna + j, RESET);
                     }
                     else{
-                        System.out.print("|   ");
+                        if(i % 2 != 0){
+                            if(j % 2 != 0){
+                                System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
+                            } else{
+                                System.out.print("|   ");
+                            }
+                        } else{
+                            if(j % 2 == 0){
+                                System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
+                            } else{
+                                System.out.print("|   ");
+                            }
+                        }
                     }
                 }
                 else{
-                    if(j == 8){
-                        System.out.printf("| \u001B[34m%c\u001B[0m |", tab.getJogo()[i][j].getTipo());
-                    }else{
-                        System.out.printf("| \u001B[34m%c\u001B[0m ", tab.getJogo()[i][j].getTipo());
-                    }
-                }
+                    if(i % 2 != 0){
+                        if(j % 2 != 0){
+                            System.out.printf("|%s %c %s", VERMELHO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                        } else{
+                            if(j == 8){
+                                System.out.printf("| %s%c%s |", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                            } else{
+                                System.out.printf("|%s %c %s", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                        }
 
+                    } else{
+                        if(j == 8){
+                            System.out.printf("| %s%c%s |", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                        }else{
+                            if(j % 2 == 0){
+                                System.out.printf("|%s %c %s", VERMELHO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }else{
+                                System.out.printf("|%s %c %s", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                        }
+
+
+
+                    }
+
+                }
             }
             System.out.println();
         }
