@@ -1,5 +1,6 @@
 public abstract class Peca {
     protected char tipo;
+    protected char lado;
     protected boolean check;
 
     public abstract String mover(String destino);
