@@ -29,6 +29,7 @@ public class Peao extends Peca {
 
     public String mover(String destino) {
         // mover implementado para movimentos que não sejam o primeiro do peão, ou seja 1 unidade.
+        // ALTERAR AO CRIAR DIFERENCIAÇÃO ENTRE BRANCAS E PRETAS!!!
         if(!this.primeiro) {
             char newPosiY = (char) (getPosY() + 50);
             char newPosiX = (char) (getPosX() + 65);
