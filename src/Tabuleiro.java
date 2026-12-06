@@ -16,6 +16,11 @@ public class Tabuleiro {
             jogo[0][7] = new Torre(0, 7);
             jogo[7][0] = new Torre(7, 0);
             jogo[7][7] = new Torre(0, 0);
+            // set dos bispos
+            jogo[0][1] = new Bispo(0, 1);
+            jogo[0][6] = new Bispo(0, 6);
+            jogo[7][1] = new Bispo(7, 1);
+            jogo[7][6] = new Bispo(7, 6);
 
         }
     }
