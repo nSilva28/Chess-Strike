@@ -6,7 +6,7 @@ public class Tabuleiro {
     }
 
     public void setJogo(String modo) {
-        if("normal".equalsIgnoreCase(modo)) { // set das peças atualmente implementadas
+        if("normal".equalsIgnoreCase(modo)) { // set das peças atualmente implementadas no modo atualmente implementado
             for (int i = 0; i < 8; i++) { // set dos peoes
                 jogo[1][i] = new Peao(1, i);
                 jogo[6][i] = new Peao(6, i);
@@ -17,10 +17,15 @@ public class Tabuleiro {
             jogo[7][0] = new Torre(7, 0);
             jogo[7][7] = new Torre(0, 0);
             // set dos bispos
-            jogo[0][1] = new Bispo(0, 1);
-            jogo[0][6] = new Bispo(0, 6);
-            jogo[7][1] = new Bispo(7, 1);
-            jogo[7][6] = new Bispo(7, 6);
+            jogo[0][2] = new Bispo(0, 2);
+            jogo[0][5] = new Bispo(0, 5);
+            jogo[7][2] = new Bispo(7, 2);
+            jogo[7][5] = new Bispo(7, 5);
+            // set dos cavalos
+            jogo[0][1] = new Cavalo(0, 1);
+            jogo[0][6] = new Cavalo(0, 6);
+            jogo[7][1] = new Cavalo(7, 1);
+            jogo[7][6] = new Cavalo(7, 6);
 
         }
     }

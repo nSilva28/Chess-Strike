@@ -28,7 +28,16 @@ public class Cavalo extends Peca {
     }
 
     public String mover(String destino) {
-        return "";
+        // verificação do movimento do cavalo, que consiste de 2 unidades em um eixo e 1 unidade no outro.
+        if(destino.charAt(0) == this.getPosX()+67 || destino.charAt(0) == this.getPosX()+63) {
+            if(destino.charAt(1) == this.getPosY()+50 || destino.charAt(1) == this.getPosY()+48)
+                return destino;
+        }
+        if(destino.charAt(1) == this.getPosY()+51 || destino.charAt(1) == this.getPosY()+47) {
+            if(destino.charAt(0) == this.getPosX()+66 || destino.charAt(0) == this.getPosX()+64)
+                return destino;
+        }
+        return "I0";
     }
 
     public String moverAtaque(String alvo) {
