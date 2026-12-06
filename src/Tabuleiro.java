@@ -1,5 +1,5 @@
 public class Tabuleiro {
-    private Peca[][] jogo = new Peca[8][8];
+    private Peca[][] jogo = new Peca[9][9];
 
     public Tabuleiro(String modo) {
         setJogo(modo);
@@ -30,19 +30,36 @@ public class Tabuleiro {
     }
 
     public static void mostrarTab(Tabuleiro tab) {
+        char coluna = 'A';
+        for(int i = 0; i < 9; i++) {
+            for(int j = 0; j < 9; j++) {
+                if(tab.getJogo()[i][j] == null){
 
-        for(int i = 0; i < 8; i++) {
+                    if(i == 8 && j == 8){
+                        System.out.print("|");
+                    }
+                    else if(j == 8){
+                        System.out.printf("| \u001B[32m%d\u001B[0m |", i + 1);
+                    }
+                    else if(i == 8){
+                        System.out.printf("| \u001B[32m%c\u001B[0m ", coluna + j);
+                    }
+                    else{
+                        System.out.print("|   ");
+                    }
+                }
+                else{
+                    if(j == 8){
+                        System.out.printf("| \u001B[34m%c\u001B[0m |", tab.getJogo()[i][j].getTipo());
+                    }else{
+                        System.out.printf("| \u001B[34m%c\u001B[0m ", tab.getJogo()[i][j].getTipo());
+                    }
+                }
 
-            for(int j = 0; j < 8; j++) {
-                System.out.printf("|");
-                if(tab.getJogo()[i][j] == null)
-                    System.out.printf(" |");
-                else
-                    System.out.printf("%c|", tab.getJogo()[i][j].getTipo());
             }
-            System.out.printf("\n");
+            System.out.println();
         }
-        System.out.printf("\n");
+        System.out.println();
     }
 
 }
