@@ -2,11 +2,17 @@ public abstract class Peca {
     protected char lado;
     protected int posX, posY;
     protected boolean check;
+    private TipoKit kit = TipoKit.NENHUM;
+
 
     public Peca(int i, int j, char lado){
         setPosX(j);
         setPosY(i);
         setLado(lado);
+    }
+
+    public void setKit(TipoKit kit) {
+        this.kit = kit;
     }
 
     public void setPosX(int i) {
@@ -24,6 +30,11 @@ public abstract class Peca {
         if(lado == 'C' || lado == 'c')
             this.lado = 'C';
     }
+
+    public TipoKit getKit() {
+        return kit;
+    }
+
     public int getPosX() {
         return posX;
     }
