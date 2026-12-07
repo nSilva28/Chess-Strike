@@ -12,13 +12,6 @@ public class Rei extends Peca{
         return tipo;
     }
 
-
-    public boolean emCheque(String pos) {
-        boolean emCheque = false;
-        // implementar a checagem
-        return emCheque;
-    }
-
     public String mover(String destino) {
         if (destino == null || !destino.matches("[A-H][1-8]"))
             return "I0";
@@ -41,6 +34,14 @@ public class Rei extends Peca{
 
     public String moverAtaque(String alvo) {
         return mover(alvo);
+    }
+
+    public boolean isPrimeiro() {
+        return this.primeiro;
+    }
+
+    public void registrarMovimento() {
+        this.primeiro = false;
     }
 }
 
