@@ -8,9 +8,9 @@ public class Main {
         tab.getJogo()[1][2].exibirPos();
         System.out.println(tab.getJogo()[1][2].mover("C3"));
         System.out.println(tab.getJogo()[0][0].getTipo());
-        tab.getJogo()[0][0].exibirPos();
+        tab.getJogo()[0][4].exibirPos();
         System.out.println(tab.getJogo()[0][0].mover("A5"));
-        tab.getJogo()[0][1].exibirPos();
+        tab.getJogo()[0][0].exibirPos();
         System.out.println(tab.getJogo()[0][1].mover("C3"));
     }
 }
