@@ -24,4 +24,12 @@ public class Torre extends Peca {
         return mover(alvo);
     }
 
+    public boolean isPrimeiro() {
+        return primeiro;
+    }
+
+    public void registrarMovimento() {
+        primeiro = false;
+    }
+
 }
