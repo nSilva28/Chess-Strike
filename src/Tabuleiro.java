@@ -14,30 +14,30 @@ public class Tabuleiro {
     public void setJogo(String modo) {
         if("normal".equalsIgnoreCase(modo)) { // set das peças atualmente implementadas no modo atualmente implementado
             for (int i = 0; i < 8; i++) { // set dos peoes
-                jogo[1][i] = new Peao(1, i);
-                jogo[6][i] = new Peao(6, i);
+                jogo[1][i] = new Peao(1, i, 't');
+                jogo[6][i] = new Peao(6, i, 'c');
             }
             // set das torres
-            jogo[0][0] = new Torre(0, 0);
-            jogo[0][7] = new Torre(0, 7);
-            jogo[7][0] = new Torre(7, 0);
-            jogo[7][7] = new Torre(0, 0);
+            jogo[0][0] = new Torre(0, 0, 't');
+            jogo[0][7] = new Torre(0, 7, 't');
+            jogo[7][0] = new Torre(7, 0, 'c');
+            jogo[7][7] = new Torre(7, 7, 'c');
             // set dos bispos
-            jogo[0][2] = new Bispo(0, 2);
-            jogo[0][5] = new Bispo(0, 5);
-            jogo[7][2] = new Bispo(7, 2);
-            jogo[7][5] = new Bispo(7, 5);
+            jogo[0][2] = new Bispo(0, 2, 't');
+            jogo[0][5] = new Bispo(0, 5, 't');
+            jogo[7][2] = new Bispo(7, 2, 'c');
+            jogo[7][5] = new Bispo(7, 5, 'c');
             // set dos cavalos
-            jogo[0][1] = new Cavalo(0, 1);
-            jogo[0][6] = new Cavalo(0, 6);
-            jogo[7][1] = new Cavalo(7, 1);
-            jogo[7][6] = new Cavalo(7, 6);
+            jogo[0][1] = new Cavalo(0, 1, 't');
+            jogo[0][6] = new Cavalo(0, 6, 't');
+            jogo[7][1] = new Cavalo(7, 1, 'c');
+            jogo[7][6] = new Cavalo(7, 6, 'c');
             // set das damas
-            jogo[0][3] = new Dama(0, 3);
-            jogo[7][3] = new Dama(7, 3);
+            jogo[0][3] = new Dama(0, 3, 't');
+            jogo[7][3] = new Dama(7, 3, 'c');
             // set dos reis
-            jogo[0][4] = new Rei(0, 4);
-            jogo[7][4] = new Rei(7, 4);
+            jogo[0][4] = new Rei(0, 4, 't');
+            jogo[7][4] = new Rei(7, 4, 'c');
         }
     }
 
@@ -81,23 +81,44 @@ public class Tabuleiro {
                 else{
                     if(i % 2 != 0){
                         if(j % 2 != 0){
-                            System.out.printf("|%s %c %s", VERMELHO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            if(tab.getJogo()[i][j].getLado() == 'T'){
+                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                            else
+                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
                         } else{
                             if(j == 8){
-                                System.out.printf("| %s%c%s |", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                             } else{
-                                System.out.printf("|%s %c %s", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                             }
                         }
 
                     } else{
                         if(j == 8){
-                            System.out.printf("| %s%c%s |", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                            if(tab.getJogo()[i][j].getLado() == 'T')
+                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+
+                            else
+                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                         }else{
                             if(j % 2 == 0){
-                                System.out.printf("|%s %c %s", VERMELHO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+
+                                else
+                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
                             }else{
-                                System.out.printf("|%s %c %s", VERMELHO, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                             }
                         }
 
