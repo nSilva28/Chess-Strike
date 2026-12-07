@@ -50,9 +50,17 @@ public class Tabuleiro {
         for(int i = 0; i < 9; i++) {
             System.out.println("---------------------------------");
             for(int j = 0; j < 9; j++) {
-                if(tab.getJogo()[i][j] == null){
+                int linhaMatriz;
+                int colunaMatriz = j;
+                if (i == 8)
+                    linhaMatriz = 8;
 
-                    if(i == 8 && j == 8){
+                else
+                    linhaMatriz = 7 - i;
+
+                if(tab.getJogo()[linhaMatriz][colunaMatriz] == null) {
+
+                    if(i == 8 && j == 8) {
                         System.out.print(" ");
                     }
                     else if(j == 8){
@@ -63,62 +71,70 @@ public class Tabuleiro {
                         System.out.printf("  %s%c%s ", VERDE, coluna + j, RESET);
                     }
                     else{
-                        if(i % 2 != 0){
-                            if(j % 2 != 0){
+                        if(i % 2 != 0) {
+                            if(j % 2 != 0)
                                 System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
-                            } else{
+
+                            else
                                 System.out.print("|   ");
-                            }
-                        } else{
-                            if(j % 2 == 0){
+
+                        }
+                        else{
+                            if(j % 2 == 0)
                                 System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
-                            } else{
+
+                            else
                                 System.out.print("|   ");
-                            }
+
                         }
                     }
                 }
                 else{
-                    if(i % 2 != 0){
-                        if(j % 2 != 0){
-                            if(tab.getJogo()[i][j].getLado() == 'C'){
-                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                    if(i % 2 != 0) {
+                        if(j % 2 != 0) {
+                            if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T') {
+                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO,
+                                tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                             else
-                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
-                        } else{
-                            if(j == 8){
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                        }
+                        else {
+                            if(j == 8) {
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
-                            } else{
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                            }
+                            else {
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                         }
 
-                    } else{
+                    }
+                    else {
                         if(j == 8){
-                            if(tab.getJogo()[i][j].getLado() == 'C')
-                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                            if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
 
                             else
-                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
-                        }else{
-                            if(j % 2 == 0){
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                        }else {
+                            if(j % 2 == 0) {
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
 
                                 else
-                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
-                            }else{
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                            }
+                            else {
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                         }
                     }
@@ -135,7 +151,13 @@ public class Tabuleiro {
         for(int i = 0; i < 9; i++) {
             System.out.println("---------------------------------");
             for(int j = 0; j < 9; j++) {
-                if(tab.getJogo()[i][j] == null){
+                int linhaMatriz = i;
+                int colunaMatriz;
+                if (j == 8)
+                    colunaMatriz = 8;
+                else
+                    colunaMatriz = 7 - j;
+                if(tab.getJogo()[linhaMatriz][colunaMatriz] == null){
 
                     if(i == 8 && j == 8){
                         System.out.print(" ");
@@ -167,44 +189,46 @@ public class Tabuleiro {
                 else{
                     if(i % 2 != 0){
                         if(j % 2 != 0){
-                            if(tab.getJogo()[i][j].getLado() == 'C'){
-                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T'){
+                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                             else
-                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
-                        } else{
-                            if(j == 8){
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                        }
+                        else{
+                            if(j == 8) {
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
-                            } else{
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
+                            }
+                            else{
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                         }
 
                     } else{
                         if(j == 8){
-                            if(tab.getJogo()[i][j].getLado() == 'C')
-                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                            if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
 
                             else
-                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                         }else{
                             if(j % 2 == 0){
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
 
                                 else
-                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }else{
-                                if(tab.getJogo()[i][j].getLado() == 'C')
-                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                if(tab.getJogo()[linhaMatriz][colunaMatriz].getLado() == 'T')
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                                 else
-                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[linhaMatriz][colunaMatriz].getTipo(), RESET);
                             }
                         }
                     }
@@ -215,4 +239,12 @@ public class Tabuleiro {
         System.out.println();
     }
 
+    private static void mostrarVisao(Tabuleiro tab, Jogador jogador) {
+        if (jogador.getLado() == 'T')
+            Tabuleiro.mostrarTabT(tab);
+
+        else
+            Tabuleiro.mostrarTabC(tab);
+
+    }
 }
