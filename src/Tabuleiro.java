@@ -1,7 +1,6 @@
 public class Tabuleiro {
     private Peca[][] jogo = new Peca[9][9];
     public static final String RESET = "\u001B[0m";
-    public static final String VERMELHO = "\u001B[31m";
     public static final String VERDE = "\u001B[32m";
     public static final String AMARELO = "\u001B[33m";
     public static final String AZUL = "\u001B[34m";
@@ -45,9 +44,9 @@ public class Tabuleiro {
         return jogo;
     }
 
-    public static void mostrarTab(Tabuleiro tab) {
+    public static void mostrarTabT(Tabuleiro tab) {
         char coluna = 'A';
-        char vazio = ' ';
+        int linha = 8;
         for(int i = 0; i < 9; i++) {
             System.out.println("---------------------------------");
             for(int j = 0; j < 9; j++) {
@@ -57,7 +56,8 @@ public class Tabuleiro {
                         System.out.print(" ");
                     }
                     else if(j == 8){
-                        System.out.printf("| %s%d%s ", VERDE, i + 1, RESET);
+                        System.out.printf("| %s%d%s ", VERDE, linha, RESET);
+                        linha--;
                     }
                     else if(i == 8){
                         System.out.printf("  %s%c%s ", VERDE, coluna + j, RESET);
@@ -81,19 +81,19 @@ public class Tabuleiro {
                 else{
                     if(i % 2 != 0){
                         if(j % 2 != 0){
-                            if(tab.getJogo()[i][j].getLado() == 'T'){
+                            if(tab.getJogo()[i][j].getLado() == 'C'){
                                 System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
                             }
                             else
                                 System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
                         } else{
                             if(j == 8){
-                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                if(tab.getJogo()[i][j].getLado() == 'C')
                                     System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
                                 else
                                     System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                             } else{
-                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                if(tab.getJogo()[i][j].getLado() == 'C')
                                     System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
                                 else
                                     System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
@@ -102,30 +102,112 @@ public class Tabuleiro {
 
                     } else{
                         if(j == 8){
-                            if(tab.getJogo()[i][j].getLado() == 'T')
+                            if(tab.getJogo()[i][j].getLado() == 'C')
                                 System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
 
                             else
                                 System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                         }else{
                             if(j % 2 == 0){
-                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                if(tab.getJogo()[i][j].getLado() == 'C')
                                     System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
 
                                 else
                                     System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
                             }else{
-                                if(tab.getJogo()[i][j].getLado() == 'T')
+                                if(tab.getJogo()[i][j].getLado() == 'C')
                                     System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
                                 else
                                     System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
                             }
                         }
-
-
-
                     }
+                }
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
 
+    public static void mostrarTabC(Tabuleiro tab) {
+        char coluna = 'H';
+        int linha = 1;
+        for(int i = 0; i < 9; i++) {
+            System.out.println("---------------------------------");
+            for(int j = 0; j < 9; j++) {
+                if(tab.getJogo()[i][j] == null){
+
+                    if(i == 8 && j == 8){
+                        System.out.print(" ");
+                    }
+                    else if(j == 8){
+                        System.out.printf("| %s%d%s ", VERDE, linha, RESET);
+                        linha++;
+                    }
+                    else if(i == 8){
+                        System.out.printf("  %s%c%s ", VERDE, coluna, RESET);
+                        coluna--;
+                    }
+                    else{
+                        if(i % 2 != 0){
+                            if(j % 2 != 0){
+                                System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
+                            } else{
+                                System.out.print("|   ");
+                            }
+                        } else{
+                            if(j % 2 == 0){
+                                System.out.printf("|%s   %s", FUNDO_BRANCO, RESET);
+                            } else{
+                                System.out.print("|   ");
+                            }
+                        }
+                    }
+                }
+                else{
+                    if(i % 2 != 0){
+                        if(j % 2 != 0){
+                            if(tab.getJogo()[i][j].getLado() == 'C'){
+                                System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                            else
+                                System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                        } else{
+                            if(j == 8){
+                                if(tab.getJogo()[i][j].getLado() == 'C')
+                                    System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                            } else{
+                                if(tab.getJogo()[i][j].getLado() == 'C')
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                        }
+
+                    } else{
+                        if(j == 8){
+                            if(tab.getJogo()[i][j].getLado() == 'C')
+                                System.out.printf("| %s%c%s |", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+
+                            else
+                                System.out.printf("| %s%c%s |", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                        }else{
+                            if(j % 2 == 0){
+                                if(tab.getJogo()[i][j].getLado() == 'C')
+                                    System.out.printf("|%s %c %s", AZUL + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+
+                                else
+                                    System.out.printf("|%s %c %s", AMARELO + FUNDO_BRANCO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }else{
+                                if(tab.getJogo()[i][j].getLado() == 'C')
+                                    System.out.printf("|%s %c %s", AZUL, tab.getJogo()[i][j].getTipo(), RESET);
+                                else
+                                    System.out.printf("|%s %c %s", AMARELO, tab.getJogo()[i][j].getTipo(), RESET);
+                            }
+                        }
+                    }
                 }
             }
             System.out.println();
