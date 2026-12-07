@@ -1,66 +1,46 @@
 public class Peao extends Peca {
-    protected final char tipo = 'P';
-    private int posX, posY;
+    private final char tipo = 'P';
     private boolean primeiro = true;
-    public Peao(int i, int j) {
-        setPosX(j);
-        setPosY(i);
-    }
-
-    public void setPosX(int i) {
-        this.posX = i;
-    }
-
-    public void setPosY(int j) {
-        this.posY = j;
-    }
-
-    public int getPosX() {
-        return posX;
-    }
-
-    public int getPosY() {
-        return posY;
+    public Peao(int i, int j, char lado) {
+        super(i, j, lado);
     }
 
     public char getTipo() {
         return this.tipo;
     }
 
+
     public String mover(String destino) {
-        // mover implementado para movimentos que não sejam o primeiro do peão, ou seja 1 unidade.
-        // ALTERAR AO CRIAR DIFERENCIAÇÃO ENTRE BRANCAS E PRETAS!!!
-        if(!this.primeiro) {
-            char newPosiY = (char) (getPosY() + 50);
-            char newPosiX = (char) (getPosX() + 65);
-            String posiNova = "" + newPosiX + newPosiY;
-            if (posiNova.equals(destino))
-                return destino;
-            return "I0";
-        }
-        // mover implementado para o primeiro movimento do peao, permitindo 1 ou 2 unidades.
-        char newPosiY = (char) (getPosY() + 50);
-        char newPosiX = (char) (getPosX() + 65);
-        String posiNova = "" + newPosiX + newPosiY;
-        newPosiY += 1;
-        String posiNova2 = "" + newPosiX + newPosiY;
-        if (posiNova.equals(destino))
-            return destino;
-        if (posiNova2.equals(destino))
+        if (destino == null || !destino.matches("[A-H][1-8]")) return "I0";
+
+        int coluna = destino.charAt(0) - 'A';
+        int linha = destino.charAt(1) - '1';
+        int direcao = getLado() == 'T' ? 1 : -1;
+        int linhaInicial = getLado() == 'T' ? 1 : 6;
+        int avanco = linha - getPosY();
+
+        if (coluna != getPosX()) return "I0";
+        if (avanco == direcao) return destino;
+        if (primeiro && getPosY() == linhaInicial && avanco == 2 * direcao)
             return destino;
         return "I0";
     }
 
-    public void exibirPos() {
-        // método para exibir a posição atual da peça.
-        char posiY = (char)(getPosY()+49);
-        char posiX = (char)(getPosX()+65);
-        String posiCompleta = "" + posiX;
-        posiCompleta += posiY;
-        System.out.println(posiCompleta);
-    }
 
     public String moverAtaque(String alvo) {
-        return "";
+        if (alvo == null || !alvo.matches("[A-H][1-8]")) return "I0";
+
+        int coluna = alvo.charAt(0) - 'A';
+        int linha = alvo.charAt(1) - '1';
+        int direcao = getLado() == 'T' ? 1 : -1; // diferenciação do movimento baseada na orientação do peão
+
+        if (Math.abs(coluna - getPosX()) == 1 && linha - getPosY() == direcao) {
+            return alvo;
+        }
+        return "I0";
+    }
+
+    public void registrarMovimento() {
+        primeiro = false;
     }
 }
