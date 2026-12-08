@@ -2,7 +2,7 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class Mercado {
-    private static final int PRECO_KIT = 300;
+    private static final int PRECO_KIT = 175;
 
     public int getPrecoKit() {
         return PRECO_KIT;

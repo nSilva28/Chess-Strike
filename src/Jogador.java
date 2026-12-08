@@ -457,6 +457,10 @@ public class Jogador implements Jogo{
         System.out.println("\nTurno do jogador " + this.atual.getLado());
         mostrarVisao(this.tab, this.atual);
 
+        if (this.partida.getRodadasRestantes() > 0) {
+            System.out.println("Jogadas restantes de C: " + this.partida.getRodadasRestantes());
+        }
+
         if (!oferecerKit(this.tab, this.atual, this.mercado, this.modo, this.input)) {
             this.encerrada = true;
             this.resultado = "Entrada encerrada.";
