@@ -499,20 +499,19 @@ public class Jogador implements Jogo{
         if (!temJogada) {
             mostrarVisao(this.tab, proximo);
             this.encerrada = true;
+
             if (xeque) {
                 this.resultado = "Xeque-mate! Venceu o jogador " + this.atual.getLado();
+                this.resultadoPartida = this.atual.getLado();
             } else {
                 this.resultado = "Empate por afogamento.";
+                this.resultadoPartida = 'E';
             }
             return;
         }
 
         if (xeque) {
-            this.resultado = "Xeque-mate! Venceu o jogador " + this.atual.getLado();
-            this.resultadoPartida = this.atual.getLado();
-        } else {
-            this.resultado = "Empate por afogamento.";
-            this.resultadoPartida = 'E';
+            System.out.println("Xeque no jogador " + proximo.getLado() + "!");
         }
 
         this.partida.concluirTurno(this.atual.getLado());

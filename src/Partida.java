@@ -63,6 +63,7 @@ public class Partida {
         System.out.println("Digite origem e destino separadamente, como A2 e A4.");
         System.out.println("As coordenadas vão de A1 a H8, nas duas visões.");
         System.out.println("T joga primeiro e escolhe o modo da partida.");
+        System.out.println("A definição de lado é feita de maneira aleatória.");
         System.out.println("Uma jogada inválida não passa o turno.");
         System.out.println("Cada captura rende 25 ao jogador que capturou.");
         System.out.println("Antes de jogar, é possível equipar uma peça sem gastar o turno.");
