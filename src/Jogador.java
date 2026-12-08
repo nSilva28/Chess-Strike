@@ -550,13 +550,20 @@ public class Jogador implements Jogo{
     private static boolean oferecerKit(Tabuleiro tab, Jogador jogador,
                                        Mercado mercado, Modo modo, Scanner input) {
         System.out.println("Saldo: " + jogador.getSaldo());
-        System.out.print("Deseja equipar uma peça? (S/N): ");
-        if (!input.hasNextLine())
-            return false;
+        while (true) {
+            System.out.print("Deseja equipar uma peça? (S/N): ");
+            if (!input.hasNextLine()) return false;
 
-        String resposta = input.nextLine().trim().toUpperCase(java.util.Locale.ROOT);
-        if (!resposta.equals("S"))
-            return true;
+            String resposta = input.nextLine().trim().toUpperCase(java.util.Locale.ROOT);
+
+            if (resposta.equals("S")) {
+                break; // Continua para a escolha da peça.
+            } else if (resposta.equals("N")) {
+                return true; // Continua o turno sem comprar.
+            } else {
+                System.out.println("Resposta inválida. Digite S ou N.");
+            }
+        }
 
         System.out.print("Coordenada da peça: ");
         if (!input.hasNextLine())
