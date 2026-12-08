@@ -17,6 +17,10 @@ public class Jogador implements Jogo{
     private boolean encerrada;
     private String resultado;
     private boolean resultadoAnunciado;
+    private int idJogadorT = 1;
+    // T ou C: vencedor; E: empate; X: partida interrompida.
+    private char resultadoPartida = 'X';
+
 
     public Jogador (int id, char lado) {
         setId(id);
@@ -41,6 +45,10 @@ public class Jogador implements Jogo{
 
     public int getSaldo() {
         return saldo;
+    }
+
+    public char getResultadoPartida() {
+        return resultadoPartida;
     }
 
     public Jogador getAtual() {
@@ -398,16 +406,20 @@ public class Jogador implements Jogo{
 
     @Override
     public ArrayList<Jogador> iniciarJogo() {
-        this.input = new Scanner(System.in);
+        if (this.input == null) {
+            this.input = new Scanner(System.in);
+        }
         this.tab = new Tabuleiro("normal");
         this.mercado = new Mercado();
         this.encerrada = false;
         this.resultado = null;
+        this.resultadoPartida = 'X';
+        this.partida = null;
+        this.modo = null;
         this.resultadoAnunciado = false;
-
         this.jogadores = new ArrayList<>();
-        Jogador jogadorT = new Jogador(1, 'T');
-        Jogador jogadorC = new Jogador(2, 'C');
+        Jogador jogadorT = new Jogador(idJogadorT, 'T');
+        Jogador jogadorC = new Jogador(3 - idJogadorT, 'C');
         this.jogadores.add(jogadorT);
         this.jogadores.add(jogadorC);
         this.atual = jogadorT;
@@ -470,6 +482,7 @@ public class Jogador implements Jogo{
         if (this.partida.getVencedor() == 'C') {
             this.encerrada = true;
             this.resultado = "C venceu por desarme ou resgate!";
+            this.resultadoPartida = 'C';
             return;
         }
         Jogador proximo;
@@ -495,7 +508,11 @@ public class Jogador implements Jogo{
         }
 
         if (xeque) {
-            System.out.println("Xeque no jogador " + proximo.getLado() + "!");
+            this.resultado = "Xeque-mate! Venceu o jogador " + this.atual.getLado();
+            this.resultadoPartida = this.atual.getLado();
+        } else {
+            this.resultado = "Empate por afogamento.";
+            this.resultadoPartida = 'E';
         }
 
         this.partida.concluirTurno(this.atual.getLado());
@@ -503,6 +520,7 @@ public class Jogador implements Jogo{
         if (this.partida.getVencedor() == 'T') {
             this.encerrada = true;
             this.resultado = "T venceu: o prazo do objetivo terminou!";
+            this.resultadoPartida = 'T';
             return;
         }
 
@@ -595,5 +613,11 @@ public class Jogador implements Jogo{
             }
         }
         return false;
+    }
+    public void definirJogadorT(int id) {
+        if (id != 1 && id != 2) {
+            throw new IllegalArgumentException("Jogador deve ser 1 ou 2.");
+        }
+        this.idJogadorT = id;
     }
 }
